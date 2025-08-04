@@ -1,0 +1,6 @@
+@API_W5_HostAddress = http://localhost:5207
+
+GET {{API_W5_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

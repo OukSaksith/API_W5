@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  sqlserver_db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver_db
+    environment:
+      - SA_PASSWORD=Str0ngPass123
+      - ACCEPT_EULA=Y
+      - MSSQL_PID=Developer
+    ports:
+      - "14333:1433"
+    volumes:
+      - sql_data:/var/opt/mssql_db
+    networks:
+      - backend_API
+
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aspnetcore_api
+    ports:
+      - "8080:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver_db;Database=ProductDb;User=sa;Password=Str0ngPass123;TrustServerCertificate=True;Encrypt=False;
+    depends_on:
+      - sqlserver_db
+    networks:
+      - backend_API
+
+volumes:
+  sql_data:
+
+networks:
+  backend_API:
+    driver: bridge
